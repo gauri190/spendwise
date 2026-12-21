@@ -1,0 +1,71 @@
+/* Visual polish for the dashboard. Import AFTER App.css */
+
+/* Safety net: layout classes used by charts and filters */
+.panel { background: #fff; border: 1px solid var(--line, #e2e8e5); border-radius: 16px; padding: 24px; box-shadow: 0 1px 2px rgba(20,33,29,.04), 0 8px 24px rgba(20,33,29,.05); }
+.panel h3 { font-size: 1.1rem; margin-bottom: 12px; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 28px; }
+.chart-box { height: 270px; }
+.chart-empty { color: #66746f; padding: 60px 0; text-align: center; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.filters input, .filters select { padding: 11px 14px; border: 1px solid #e2e8e5; border-radius: 10px; background: #fbfcfb; font: inherit; }
+.filters input { flex: 1; min-width: 200px; }
+
+/* Page background */
+body { background: #f1f4f2; }
+
+/* Sidebar */
+.sidebar { background: linear-gradient(180deg, #14211d 0%, #0b1512 100%); }
+.menu.active { background: linear-gradient(135deg, #0f6b57, #128468); box-shadow: 0 6px 18px rgba(15,107,87,.35); }
+
+/* Header becomes a hero banner */
+.topbar {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f6b57 0%, #0a4f40 60%, #0c3a30 100%);
+  color: #fff;
+  padding: 30px 34px;
+  border-radius: 20px;
+  align-items: center;
+}
+.topbar::after {
+  content: "";
+  position: absolute;
+  width: 320px; height: 320px;
+  right: -90px; top: -150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242,180,65,.35), transparent 65%);
+  pointer-events: none;
+}
+.topbar > * { position: relative; z-index: 1; }
+.topbar .welcome { color: #9fe0cf; }
+.topbar .subtitle { color: #cfe5df; }
+.topbar .add-btn { background: #fff; color: #0a4f40; box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+.topbar .add-btn:hover { background: #f2b441; color: #14211d; }
+
+/* Cards */
+.stat-card, .transactions, .form-card {
+  box-shadow: 0 1px 2px rgba(20,33,29,.04), 0 8px 24px rgba(20,33,29,.05);
+}
+.stat-card { transition: transform 0.18s, box-shadow 0.18s; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(20,33,29,.1); }
+.stat-card h2 { font-size: 2.1rem; }
+
+/* Category pills, colour per category */
+.category { background: #e8ecea; color: #3b4a45; }
+.cat-Food { background: #fdeede; color: #a85a0c; }
+.cat-Travel { background: #e2effb; color: #1a5d9e; }
+.cat-Shopping { background: #f7e6f1; color: #983a7b; }
+.cat-Entertainment { background: #ece9fb; color: #4c3dba; }
+.cat-Education { background: #e9f2d9; color: #5a6b12; }
+.cat-Health { background: #fbe5e5; color: #b02e2e; }
+.cat-Bills { background: #e3f2ee; color: #0a4f40; }
+
+/* Table */
+th { background: #f7f9f8; }
+tbody tr:hover { background: #f4f8f6; }
+.amount { color: #14211d; }
+
+@media (max-width: 860px) {
+  .charts { grid-template-columns: 1fr; }
+  .topbar { padding: 22px 20px; }
+}
